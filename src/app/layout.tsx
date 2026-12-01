@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import EnquiryProvider from "@/components/EnquiryProvider";
 import JsonLd from "@/components/JsonLd";
+import { AnalyticsHead, AnalyticsNoScript } from "@/components/Analytics";
 import { siteGraph } from "@/lib/structured-data";
 import { site } from "@/lib/site";
 import { getCategories, getSocialLinks } from "@/lib/catalog";
@@ -88,6 +89,8 @@ export default async function RootLayout({
       <body
         className={`${bricolage.variable} ${hanken.variable} ${plexMono.variable} min-h-full flex flex-col antialiased`}
       >
+        <AnalyticsNoScript />
+        <AnalyticsHead />
         <JsonLd data={siteGraph(socials.filter((x) => x.platform !== "whatsapp").map((x) => x.url))} />
         <EnquiryProvider>
           <Header categories={categories} />
