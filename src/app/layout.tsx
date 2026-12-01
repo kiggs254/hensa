@@ -30,6 +30,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  // Google Search Console ownership (renders <meta name="google-site-verification">).
+  verification: { google: "pB8S5vSjkr_c9BURD1CeAPQyltwwV0uFhtDGQYHEgxI" },
   metadataBase: new URL(site.url),
   title: {
     // ≤60 chars so Google shows it whole
