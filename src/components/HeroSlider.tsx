@@ -5,12 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEnquiry } from "@/components/EnquiryProvider";
 import { WhatsAppIcon, ArrowIcon } from "@/components/icons";
+import LinkedText from "@/components/LinkedText";
 
 export interface HeroSlide {
   kicker: string;
   /** [before, accented word, after] */
   title: [string, string, string];
   copy: string;
+  /** Phrases in `copy` that link to their catalogue/product page. */
+  links?: [string, string][];
   cta: { label: string; href: string };
   image: { src: string; alt: string };
   /** Optional looping clip shown instead of the image (portrait 4:5); `image` is its poster. */
@@ -196,7 +199,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                   <p
                     className={`mt-5 max-w-md text-base leading-relaxed sm:text-lg ${t.copy} transition-all duration-700 delay-200 ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`}
                   >
-                    {s.copy}
+                    <LinkedText text={s.copy} links={s.links} tabIndex={on ? 0 : -1} />
                   </p>
                   <div
                     className={`mt-8 flex flex-wrap items-center gap-3.5 transition-all duration-700 delay-300 ${on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`}

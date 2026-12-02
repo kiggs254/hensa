@@ -1,6 +1,34 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { getCategories, getProducts } from "@/lib/catalog";
+import LinkedText from "@/components/LinkedText";
+
+const HOME_TITLE = "Best Printing Company in Nairobi, Kenya at Best Prices | Hensa Solutions";
+const HOME_DESCRIPTION =
+  "Printing and branding in Nairobi, Kenya at affordable prices: branded gifts, apparel, diaries, banners & signage, delivered countrywide. Get a quote - Hensa Solutions.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  keywords: [
+    "printing company in Nairobi",
+    "best printing company in Nairobi",
+    "printing company in Kenya",
+    "printing and branding Nairobi",
+    "branding company Nairobi",
+    "corporate gifts Nairobi",
+    "branded apparel Kenya",
+    "2027 diaries Kenya",
+    "banner printing Nairobi",
+    "signage Nairobi",
+    "promotional items Kenya",
+    "Hensa Solutions",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION, url: "/", type: "website" },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION },
+};
 
 export const revalidate = 300;
 import { clientLogos } from "@/data/clients";
@@ -73,6 +101,21 @@ export default async function Home() {
     return out;
   })();
 
+  // One recent product (with a photo) from each catalogue, for the internal-link hub.
+  const popular = (() => {
+    const seen = new Set<string>();
+    const out: typeof products = [];
+    for (const p of [...products]
+      .filter((x) => x.localImage)
+      .sort((a, b) => Date.parse(b.createdAt ?? "0") - Date.parse(a.createdAt ?? "0") || b.id - a.id)) {
+      const key = p.categorySlug || "other";
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(p);
+    }
+    return out.slice(0, 12);
+  })();
+
   const img = (slug: string, fallback: string) =>
     products.find((p) => p.slug === slug)?.localImage ?? fallback;
 
@@ -81,6 +124,7 @@ export default async function Home() {
       kicker: "Christmas · year-end corporate gifting",
       title: ["Make your year-end gifting ", "memorable", "."],
       copy: "Branded diaries, mugs, pens, hampers and executive gift sets for the clients, partners and team who made your year special.",
+      links: [["diaries", "/catalog/corporate-stationery-diaries"], ["mugs", "/catalog/promotional-items-mugs"], ["pens", "/catalog/corporate-stationery-pens"], ["hampers", "/catalog/corporate-gifts"], ["executive gift sets", "/catalog/corporate-gifts-executive-gift-sets"]],
       cta: { label: "Shop festive gifts", href: "/catalog/corporate-gifts" },
       image: {
         src: "/promos/christmas/year-end-gifting-poster.jpg",
@@ -93,6 +137,7 @@ export default async function Home() {
       kicker: "New season · 2027 diaries",
       title: ["Branded ", "2027 diaries", " & notebooks."],
       copy: "A4, A5 and B5 corporate diaries and executive notebooks in dozens of styles and colours, embossed or engraved with your logo and delivered across Kenya.",
+      links: [["A4, A5 and B5 corporate diaries", "/catalog/corporate-stationery-diaries"], ["executive notebooks", "/catalog/corporate-stationery-notebooks"]],
       cta: { label: "Browse 2027 diaries", href: "/catalog/corporate-stationery-diaries" },
       image: {
         src: img("a5-diary-2027-001", "/categories/corporate-stationery.jpg"),
@@ -105,6 +150,7 @@ export default async function Home() {
       kicker: "Campaign season · every party",
       title: ["Your party's ", "colours", ", printed."],
       copy: "Election-ready merchandise for every candidate: t-shirts, caps, lessos, banners, reflectors and full regalia, branded in your colours and delivered to every county.",
+      links: [["Election-ready merchandise", "/catalog/campaign"], ["t-shirts", "/catalog/campaign-apparel"], ["caps", "/catalog/campaign-accessories"], ["banners", "/catalog/campaign-banners-signage"], ["reflectors", "/catalog/promotional-items-reflectors-safety-gear"]],
       cta: { label: "Browse campaign gear", href: "/catalog/campaign" },
       image: {
         src: "/campaign/campaign-tshirts.jpg",
@@ -117,6 +163,7 @@ export default async function Home() {
       kicker: "Nairobi's branding workshop",
       title: ["Everything your ", "logo", " belongs on."],
       copy: `Branded products, from a single mug to a fleet of billboards, printed in-house and delivered countrywide.`,
+      links: [["Branded products", "/catalog"], ["a single mug", "/catalog/promotional-items-mugs"], ["billboards", "/catalog/signages"]],
       cta: { label: "Browse the catalogue", href: "/catalog" },
       image: {
         src: img("executive-gift-sets-008", "/products/hoodies.jpg"),
@@ -129,6 +176,7 @@ export default async function Home() {
       kicker: "Promotional apparel",
       title: ["Merch your team will ", "actually", " wear."],
       copy: "Hoodies, polos, tees, caps and reflectors, screen-printed or embroidered with your brand, in sizes S to XXXL.",
+      links: [["Hoodies, polos, tees", "/catalog/promotional-items-branded-apparel"], ["caps", "/catalog/promotional-items-branded-apparel"], ["reflectors", "/catalog/promotional-items-reflectors-safety-gear"]],
       cta: { label: "Browse apparel", href: "/catalog/promotional-items" },
       image: { src: img("hoodies", "/products/hoodies.jpg"), alt: "Custom printed hoodie" },
       sticker: { big: "S – XXXL", small: "all sizes available" },
@@ -138,6 +186,7 @@ export default async function Home() {
       kicker: "Banners & signage",
       title: ["Be ", "impossible", " to miss."],
       copy: "Pop-up banners, backdrops, teardrops and 3D signage that pull eyes at every event, expo and storefront.",
+      links: [["Pop-up banners", "/catalog/banners-roll-up-banners"], ["backdrops", "/catalog/banners-backdrop-hanging"], ["teardrops", "/catalog/banners-outdoor-banners"], ["3D signage", "/catalog/signages"]],
       cta: { label: "Browse banners", href: "/catalog/banners" },
       image: {
         src: img("pop-up-banner", "/categories/banners.jpg"),
@@ -150,6 +199,7 @@ export default async function Home() {
       kicker: "Corporate gifts & stationery",
       title: ["Gifts that ", "mean", " business."],
       copy: "Executive gift sets, notebooks, pens and awards, branded for your clients and staff.",
+      links: [["Executive gift sets", "/catalog/corporate-gifts-executive-gift-sets"], ["notebooks", "/catalog/corporate-stationery-notebooks"], ["pens", "/catalog/corporate-stationery-pens"], ["awards", "/catalog/trophies-awards"]],
       cta: { label: "Browse gifts", href: "/catalog/corporate-gifts" },
       image: {
         src: img("executive-notebooks-005", "/categories/corporate-gifts.jpg"),
@@ -164,8 +214,8 @@ export default async function Home() {
     <>
       {/* ============ HERO SLIDER ============ */}
       <h1 className="sr-only">
-        Hensa Solutions: printing, branding, corporate & promotional gifts in
-        Nairobi, Kenya
+        Printing company in Nairobi, Kenya: Hensa Solutions for branding,
+        corporate gifts, apparel, diaries, banners and signage
       </h1>
       <HeroSlider slides={slides} />
 
@@ -287,6 +337,92 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* ============ PRINTING COMPANY IN NAIROBI (internal-link hub) ============ */}
+      <section
+        aria-labelledby="printing-company-nairobi"
+        className="mx-auto max-w-7xl px-4 pb-14 sm:px-6"
+      >
+        <Reveal>
+          <div className="rounded-3xl border border-ink/10 bg-cream p-7 sm:p-10">
+            <p className="spec text-orange">Printing & branding in Nairobi</p>
+            <h2
+              id="printing-company-nairobi"
+              className="font-display mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"
+            >
+              The printing company in Nairobi for{" "}
+              <span className="text-green-deep">every brand.</span>
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+              <LinkedText
+                text="Hensa Solutions is a printing and branding company in Nairobi, Kenya. We print and brand corporate gifts, corporate apparel, 2027 diaries, notebooks and pens, banners and signage, promotional items such as mugs, water bottles, thermal flasks and umbrellas, trophies and awards, and campaign merchandise, at affordable prices, and deliver countrywide."
+                links={[
+                  ["corporate gifts", "/catalog/corporate-gifts"],
+                  ["corporate apparel", "/catalog/corporate-apparel"],
+                  ["2027 diaries", "/catalog/corporate-stationery-diaries"],
+                  ["notebooks", "/catalog/corporate-stationery-notebooks"],
+                  ["pens", "/catalog/corporate-stationery-pens"],
+                  ["banners", "/catalog/banners"],
+                  ["signage", "/catalog/signages"],
+                  ["promotional items", "/catalog/promotional-items"],
+                  ["mugs", "/catalog/promotional-items-mugs"],
+                  ["water bottles", "/catalog/promotional-items-water-bottles"],
+                  ["thermal flasks", "/catalog/promotional-items-thermos-flasks"],
+                  ["umbrellas", "/catalog/promotional-items-umbrellas"],
+                  ["trophies and awards", "/catalog/trophies-awards"],
+                  ["campaign merchandise", "/catalog/campaign"],
+                ]}
+                className="font-semibold text-green-deep underline decoration-green/30 underline-offset-[3px] transition-colors hover:text-orange hover:decoration-orange"
+              />
+            </p>
+
+            {/* every catalogue and its sub-catalogues */}
+            <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {categories.map((c) => (
+                <div key={c.slug}>
+                  <h3 className="font-display text-base font-bold">
+                    <Link href={`/catalog/${c.slug}`} className="transition-colors hover:text-orange">
+                      {c.name}
+                    </Link>
+                  </h3>
+                  {(c.children?.length ?? 0) > 0 && (
+                    <ul className="mt-2 space-y-1.5">
+                      {c.children!.map((sub) => (
+                        <li key={sub.slug}>
+                          <Link
+                            href={`/catalog/${sub.slug}`}
+                            className="text-sm text-ink-soft transition-colors hover:text-orange"
+                          >
+                            {sub.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {popular.length > 0 && (
+              <div className="mt-9 border-t border-dashed border-ink/15 pt-6">
+                <h3 className="spec text-green-deep">Popular products</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {popular.map((p) => (
+                    <li key={p.id}>
+                      <Link
+                        href={`/product/${p.slug}`}
+                        className="inline-block rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-orange hover:text-orange"
+                      >
+                        {p.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Reveal>
       </section>
 
       {/* ============ PROMO BANNERS ============ */}
