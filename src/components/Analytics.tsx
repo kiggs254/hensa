@@ -7,9 +7,14 @@ import Script from "next/script";
  * (G-…), which loads from gtag/js with a `config` call — not from gtm.js, as
  * the snippet that was sent had it. If GA4 is ALSO added as a tag inside the
  * GTM container, remove one of the two or page views are counted twice.
+ *
+ * Google Ads (AW-…, 2026-12-02) shares the same gtag.js: one more `config`
+ * call. The snippet sent for it also loaded gtm.js with no `config`, which
+ * would have tracked nothing.
  */
 const GTM_ID = "GTM-WXJJJTQS";
 const GA4_ID = "G-HF6LHS7E18";
+const ADS_ID = "AW-933217782";
 
 export function AnalyticsHead() {
   return (
@@ -19,7 +24,7 @@ export function AnalyticsHead() {
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');`}
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');gtag('config','${ADS_ID}');`}
       </Script>
     </>
   );
