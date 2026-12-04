@@ -339,92 +339,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ============ PRINTING COMPANY IN NAIROBI (internal-link hub) ============ */}
-      <section
-        aria-labelledby="printing-company-nairobi"
-        className="mx-auto max-w-7xl px-4 pb-14 sm:px-6"
-      >
-        <Reveal>
-          <div className="rounded-3xl border border-ink/10 bg-cream p-7 sm:p-10">
-            <p className="spec text-orange">Printing & branding in Nairobi</p>
-            <h2
-              id="printing-company-nairobi"
-              className="font-display mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"
-            >
-              The printing company in Nairobi for{" "}
-              <span className="text-green-deep">every brand.</span>
-            </h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
-              <LinkedText
-                text="Hensa Solutions is a printing and branding company in Nairobi, Kenya. We print and brand corporate gifts, corporate apparel, 2027 diaries, notebooks and pens, banners and signage, promotional items such as mugs, water bottles, thermal flasks and umbrellas, trophies and awards, and campaign merchandise, at affordable prices, and deliver countrywide."
-                links={[
-                  ["corporate gifts", "/catalog/corporate-gifts"],
-                  ["corporate apparel", "/catalog/corporate-apparel"],
-                  ["2027 diaries", "/catalog/corporate-stationery-diaries"],
-                  ["notebooks", "/catalog/corporate-stationery-notebooks"],
-                  ["pens", "/catalog/corporate-stationery-pens"],
-                  ["banners", "/catalog/banners"],
-                  ["signage", "/catalog/signages"],
-                  ["promotional items", "/catalog/promotional-items"],
-                  ["mugs", "/catalog/promotional-items-mugs"],
-                  ["water bottles", "/catalog/promotional-items-water-bottles"],
-                  ["thermal flasks", "/catalog/promotional-items-thermos-flasks"],
-                  ["umbrellas", "/catalog/promotional-items-umbrellas"],
-                  ["trophies and awards", "/catalog/trophies-awards"],
-                  ["campaign merchandise", "/catalog/campaign"],
-                ]}
-                className="font-semibold text-green-deep underline decoration-green/30 underline-offset-[3px] transition-colors hover:text-orange hover:decoration-orange"
-              />
-            </p>
-
-            {/* every catalogue and its sub-catalogues */}
-            <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-              {categories.map((c) => (
-                <div key={c.slug}>
-                  <h3 className="font-display text-base font-bold">
-                    <Link href={`/catalog/${c.slug}`} className="transition-colors hover:text-orange">
-                      {c.name}
-                    </Link>
-                  </h3>
-                  {(c.children?.length ?? 0) > 0 && (
-                    <ul className="mt-2 space-y-1.5">
-                      {c.children!.map((sub) => (
-                        <li key={sub.slug}>
-                          <Link
-                            href={`/catalog/${sub.slug}`}
-                            className="text-sm text-ink-soft transition-colors hover:text-orange"
-                          >
-                            {sub.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {popular.length > 0 && (
-              <div className="mt-9 border-t border-dashed border-ink/15 pt-6">
-                <h3 className="spec text-green-deep">Popular products</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {popular.map((p) => (
-                    <li key={p.id}>
-                      <Link
-                        href={`/product/${p.slug}`}
-                        className="inline-block rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-orange hover:text-orange"
-                      >
-                        {p.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </Reveal>
-      </section>
-
       {/* ============ PROMO BANNERS ============ */}
       <section
         aria-label="Featured collections"
@@ -739,6 +653,92 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* ============ PRINTING COMPANY IN NAIROBI (internal-link hub) ============ */}
+      <section
+        aria-labelledby="printing-company-nairobi"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6"
+      >
+        <Reveal>
+          <div className="rounded-3xl border border-ink/10 bg-cream p-7 sm:p-10">
+            <p className="spec text-orange">Printing & branding in Nairobi</p>
+            <h2
+              id="printing-company-nairobi"
+              className="font-display mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl"
+            >
+              The printing company in Nairobi for{" "}
+              <span className="text-green-deep">every brand.</span>
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+              <LinkedText
+                text="Hensa Solutions is a printing and branding company in Nairobi, Kenya. We print and brand corporate gifts, corporate apparel, 2027 diaries, notebooks and pens, banners and signage, promotional items such as mugs, water bottles, thermal flasks and umbrellas, trophies and awards, and campaign merchandise, at affordable prices, and deliver countrywide."
+                links={[
+                  ["corporate gifts", "/catalog/corporate-gifts"],
+                  ["corporate apparel", "/catalog/corporate-apparel"],
+                  ["2027 diaries", "/catalog/corporate-stationery-diaries"],
+                  ["notebooks", "/catalog/corporate-stationery-notebooks"],
+                  ["pens", "/catalog/corporate-stationery-pens"],
+                  ["banners", "/catalog/banners"],
+                  ["signage", "/catalog/signages"],
+                  ["promotional items", "/catalog/promotional-items"],
+                  ["mugs", "/catalog/promotional-items-mugs"],
+                  ["water bottles", "/catalog/promotional-items-water-bottles"],
+                  ["thermal flasks", "/catalog/promotional-items-thermos-flasks"],
+                  ["umbrellas", "/catalog/promotional-items-umbrellas"],
+                  ["trophies and awards", "/catalog/trophies-awards"],
+                  ["campaign merchandise", "/catalog/campaign"],
+                ]}
+                className="font-semibold text-green-deep underline decoration-green/30 underline-offset-[3px] transition-colors hover:text-orange hover:decoration-orange"
+              />
+            </p>
+
+            {/* every catalogue and its sub-catalogues */}
+            <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {categories.map((c) => (
+                <div key={c.slug}>
+                  <h3 className="font-display text-base font-bold">
+                    <Link href={`/catalog/${c.slug}`} className="transition-colors hover:text-orange">
+                      {c.name}
+                    </Link>
+                  </h3>
+                  {(c.children?.length ?? 0) > 0 && (
+                    <ul className="mt-2 space-y-1.5">
+                      {c.children!.map((sub) => (
+                        <li key={sub.slug}>
+                          <Link
+                            href={`/catalog/${sub.slug}`}
+                            className="text-sm text-ink-soft transition-colors hover:text-orange"
+                          >
+                            {sub.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {popular.length > 0 && (
+              <div className="mt-9 border-t border-dashed border-ink/15 pt-6">
+                <h3 className="spec text-green-deep">Popular products</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {popular.map((p) => (
+                    <li key={p.id}>
+                      <Link
+                        href={`/product/${p.slug}`}
+                        className="inline-block rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-orange hover:text-orange"
+                      >
+                        {p.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Reveal>
       </section>
 
       {/* ============ CTA BAND ============ */}
