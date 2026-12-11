@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import HolidayNotice from "@/components/HolidayNotice";
 import EnquiryProvider from "@/components/EnquiryProvider";
 import JsonLd from "@/components/JsonLd";
 import { AnalyticsHead, AnalyticsNoScript } from "@/components/Analytics";
@@ -97,6 +98,7 @@ export default async function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer categories={categories} socials={socials} />
           <WhatsAppFloat />
+          <HolidayNotice />
         </EnquiryProvider>
       </body>
     </html>
